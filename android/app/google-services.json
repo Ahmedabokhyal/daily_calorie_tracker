@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "934441983175",
+    "project_id": "daily-calorie-tracker-689cb",
+    "storage_bucket": "daily-calorie-tracker-689cb.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:934441983175:android:0b673ac3642f17352732e2",
+        "android_client_info": {
+          "package_name": "com.example.daily_calorie_tracker"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyABuGbm8cXVOYcfHIvflZ5RVCh9gQeuGBk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

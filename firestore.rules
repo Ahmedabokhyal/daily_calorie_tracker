@@ -1,0 +1,44 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // User profile document, personal meals, and per-user daily AI rate-limit counter
+    match /users/{userId} {
+      allow read, write: if isOwner(userId);
+
+      match /meals/{mealId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      match /ai_usage/{dateKey} {
+        allow read, write: if isOwner(userId);
+      }
+    }
+
+    // Shared global food & barcode cache (Cloud Cache-Aside catalog)
+    // Authenticated users can read and add/update normalized entries, but cannot delete catalog entries.
+    match /foods_cache/{normalizedKey} {
+      allow read: if isSignedIn();
+      allow create, update: if isSignedIn()
+        && request.resource.data.keys().hasAll([
+          'normalizedKey',
+          'displayName',
+          'caloriesPer100g',
+          'proteinPer100g',
+          'carbsPer100g',
+          'fatsPer100g'
+        ])
+        && request.resource.data.caloriesPer100g is number
+        && request.resource.data.caloriesPer100g >= 0;
+      allow delete: if false;
+    }
+  }
+}
